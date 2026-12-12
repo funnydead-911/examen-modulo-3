@@ -1,30 +1,29 @@
 #include <iostream>
 
 int main() {
-    long long b;
-    int e;
+    int tipo;
+    double horas;
 
-    std::cout << "Ingrese la base entera b: ";
-    std::cin >> b;
-    std::cout << "Ingrese el exponente entero no negativo e: ";
-    std::cin >> e;
+    std::cout << "Ingrese el tipo de vehiculo (1 para moto, 2 para automovil): ";
+    std::cin >> tipo;
+    std::cout << "Ingrese la cantidad de horas estacionado: ";
+    std::cin >> horas;
 
-    while (e < 0) {
-        std::cout << "Error. Ingrese un exponente >= 0: ";
-        std::cin >> e;
-    }
-
-    long long resultado = 1;
-
-    if (e == 0) {
-        resultado = 1;
-    } else {
-        for (int i = 0; i < e; ++i) {
-            resultado *= b;
+    if (tipo == 1) {
+        if (horas <= 3) {
+            std::cout << "Monto a pagar: $2\n";
+        } else {
+            std::cout << "Monto a pagar: $5\n";
         }
+    } else if (tipo == 2) {
+        if (horas <= 3) {
+            std::cout << "Monto a pagar: $4\n";
+        } else {
+            std::cout << "Monto a pagar: $8\n";
+        }
+    } else {
+        std::cout << "Tipo de vehiculo invalido.\n";
     }
-
-    std::cout << b << "^" << e << " = " << resultado << "\n";
 
     return 0;
 }

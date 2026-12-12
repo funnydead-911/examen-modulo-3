@@ -1,36 +1,60 @@
 #include <iostream>
 
 int main() {
-    long long a;
-    long long b;
+    int dia;
+    int mes;
+    int anio;
+    int maxDias = 0;
 
-    std::cout << "Ingrese el primer numero entero positivo a: ";
-    std::cin >> a;
-    std::cout << "Ingrese el segundo numero entero positivo b: ";
-    std::cin >> b;
+    std::cout << "Ingrese el dia: ";
+    std::cin >> dia;
+    std::cout << "Ingrese el mes: ";
+    std::cin >> mes;
+    std::cout << "Ingrese el anio: ";
+    std::cin >> anio;
 
-    while (a <= 0 || b <= 0) {
-        std::cout << "Error. Ambos numeros deben ser mayores que 0.\n";
-        std::cout << "Ingrese a: ";
-        std::cin >> a;
-        std::cout << "Ingrese b: ";
-        std::cin >> b;
+    if (anio > 0 && mes >= 1 && mes <= 12) {
+        switch (mes) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 8:
+            case 10:
+            case 12:
+                maxDias = 31;
+                break;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                maxDias = 30;
+                break;
+            case 2:
+                if (anio % 4 == 0) {
+                    if (anio % 100 == 0) {
+                        if (anio % 400 == 0) {
+                            maxDias = 29;
+                        } else {
+                            maxDias = 28;
+                        }
+                    } else {
+                        maxDias = 29;
+                    }
+                } else {
+                    maxDias = 28;
+                }
+                break;
+        }
+
+        if (dia >= 1 && dia <= maxDias) {
+            std::cout << "Fecha valida.\n";
+        } else {
+            std::cout << "Fecha invalida: dia fuera de rango.\n";
+        }
+    } else {
+        std::cout << "Fecha invalida: anio o mes fuera de rango.\n";
     }
-
-    long long origA = a;
-    long long origB = b;
-
-    while (b != 0) {
-        long long residuo = a % b;
-        a = b;
-        b = residuo;
-    }
-
-    long long mcd = a;
-    long long mcm = (origA / mcd) * origB;
-
-    std::cout << "MCD: " << mcd << "\n";
-    std::cout << "MCM: " << mcm << "\n";
 
     return 0;
 }

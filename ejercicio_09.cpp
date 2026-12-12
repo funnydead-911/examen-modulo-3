@@ -1,35 +1,24 @@
 #include <iostream>
 
 int main() {
-    long long n;
-    std::cout << "Ingrese un numero entero positivo: ";
-    std::cin >> n;
+    int anio;
 
-    while (n <= 0) {
-        std::cout << "Error. Ingrese un numero mayor que 0: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese un anio entero positivo: ";
+    std::cin >> anio;
 
-    int cantidadDigitos = 0;
-    int sumaPares = 0;
-    int sumaImpares = 0;
-
-    while (n > 0) {
-        int digito = static_cast<int>(n % 10);
-        ++cantidadDigitos;
-
-        if (digito % 2 == 0) {
-            sumaPares += digito;
+    if (anio % 4 == 0) {
+        if (anio % 100 == 0) {
+            if (anio % 400 == 0) {
+                std::cout << "El anio es bisiesto.\n";
+            } else {
+                std::cout << "El anio no es bisiesto.\n";
+            }
         } else {
-            sumaImpares += digito;
+            std::cout << "El anio es bisiesto.\n";
         }
-
-        n /= 10;
+    } else {
+        std::cout << "El anio no es bisiesto.\n";
     }
-
-    std::cout << "Cantidad total de digitos: " << cantidadDigitos << "\n";
-    std::cout << "Suma de digitos pares: " << sumaPares << "\n";
-    std::cout << "Suma de digitos impares: " << sumaImpares << "\n";
 
     return 0;
 }
