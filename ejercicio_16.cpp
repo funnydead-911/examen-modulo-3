@@ -1,29 +1,84 @@
 #include <iostream>
 
 int main() {
-    int n;
-    std::cout << "Ingrese un numero entero positivo N (> 1): ";
-    std::cin >> n;
+    double promedio;
+    int estrato;
+    int deporte;
+    int beca = 0;
 
-    while (n <= 1) {
-        std::cout << "Error. Ingrese N > 1: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese el promedio academico (0 a 20): ";
+    std::cin >> promedio;
+    std::cout << "Ingrese el estrato socioeconomico (1 bajo, 2 medio, 3 alto): ";
+    std::cin >> estrato;
+    std::cout << "Participa en actividades deportivas? (1 si, 0 no): ";
+    std::cin >> deporte;
 
-    std::cout << "Numeros perfectos entre 1 y " << n << ":\n";
-
-    for (int candidato = 1; candidato <= n; ++candidato) {
-        int sumaDivisores = 0;
-
-        for (int d = 1; d <= candidato / 2; ++d) {
-            if (candidato % d == 0) {
-                sumaDivisores += d;
+    if (promedio >= 0 && promedio <= 20 && estrato >= 1 && estrato <= 3) {
+        if (promedio >= 18) {
+            if (estrato == 1) {
+                if (deporte == 1) {
+                    beca = 100;
+                } else {
+                    beca = 100;
+                }
+            } else if (estrato == 2) {
+                if (deporte == 1) {
+                    beca = 100;
+                } else {
+                    beca = 75;
+                }
+            } else {
+                if (deporte == 1) {
+                    beca = 75;
+                } else {
+                    beca = 50;
+                }
+            }
+        } else if (promedio >= 15) {
+            if (estrato == 1) {
+                if (deporte == 1) {
+                    beca = 75;
+                } else {
+                    beca = 50;
+                }
+            } else if (estrato == 2) {
+                if (deporte == 1) {
+                    beca = 50;
+                } else {
+                    beca = 25;
+                }
+            } else {
+                if (deporte == 1) {
+                    beca = 25;
+                } else {
+                    beca = 0;
+                }
+            }
+        } else {
+            if (estrato == 1) {
+                if (deporte == 1) {
+                    beca = 25;
+                } else {
+                    beca = 0;
+                }
+            } else if (estrato == 2) {
+                if (deporte == 1) {
+                    beca = 0;
+                } else {
+                    beca = 0;
+                }
+            } else {
+                if (deporte == 1) {
+                    beca = 0;
+                } else {
+                    beca = 0;
+                }
             }
         }
 
-        if (sumaDivisores == candidato) {
-            std::cout << candidato << "\n";
-        }
+        std::cout << "Beca asignada: " << beca << "%\n";
+    } else {
+        std::cout << "Promedio o estrato fuera de rango.\n";
     }
 
     return 0;

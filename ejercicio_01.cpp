@@ -1,30 +1,24 @@
 #include <iostream>
 
 int main() {
-    int n;
-    std::cout << "Ingrese un numero entero positivo N: ";
-    std::cin >> n;
+    int edad;
+    int tieneBoleto;
 
-    while (n <= 0) {
-        std::cout << "Error. Ingrese un numero entero positivo N: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese su edad: ";
+    std::cin >> edad;
 
-    int pares = 0;
-    int impares = 0;
+    if (edad >= 18) {
+        std::cout << "Posee boleto de entrada? (1 para si, 0 para no): ";
+        std::cin >> tieneBoleto;
 
-    for (int i = 1; i <= n; ++i) {
-        if (i % 2 == 0) {
-            std::cout << i << " es par\n";
-            ++pares;
+        if (tieneBoleto == 1) {
+            std::cout << "Acceso permitido.\n";
         } else {
-            std::cout << i << " es impar\n";
-            ++impares;
+            std::cout << "Acceso denegado: no posee boleto de entrada.\n";
         }
+    } else {
+        std::cout << "Acceso denegado: es menor de edad.\n";
     }
-
-    std::cout << "Total de numeros pares: " << pares << "\n";
-    std::cout << "Total de numeros impares: " << impares << "\n";
 
     return 0;
 }

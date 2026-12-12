@@ -1,37 +1,36 @@
+#include <iomanip>
 #include <iostream>
 
 int main() {
-    int n;
-    std::cout << "Cuantas calificaciones se ingresaran?: ";
-    std::cin >> n;
+    double monto;
+    char membresia;
+    double porcentaje = 0.0;
 
-    while (n <= 0) {
-        std::cout << "Error. Ingrese una cantidad positiva: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese el monto de la compra: ";
+    std::cin >> monto;
+    std::cout << "Tiene membresia? (S/N): ";
+    std::cin >> membresia;
 
-    int aprobados = 0;
-    int reprobados = 0;
-
-    for (int i = 1; i <= n; ++i) {
-        double nota;
-        std::cout << "Ingrese la calificacion " << i << " (0 a 20): ";
-        std::cin >> nota;
-
-        while (nota < 0 || nota > 20) {
-            std::cout << "Nota invalida. Ingrese una calificacion entre 0 y 20: ";
-            std::cin >> nota;
-        }
-
-        if (nota >= 10) {
-            ++aprobados;
+    if (membresia == 'S' || membresia == 's') {
+        if (monto > 200) {
+            porcentaje = 0.20;
         } else {
-            ++reprobados;
+            porcentaje = 0.10;
+        }
+    } else {
+        if (monto > 200) {
+            porcentaje = 0.05;
+        } else {
+            porcentaje = 0.0;
         }
     }
 
-    std::cout << "Aprobados: " << aprobados << "\n";
-    std::cout << "Reprobados: " << reprobados << "\n";
+    double descuento = monto * porcentaje;
+    double total = monto - descuento;
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Descuento aplicado: " << (porcentaje * 100) << "% ($" << descuento << ")\n";
+    std::cout << "Total a pagar: $" << total << "\n";
 
     return 0;
 }

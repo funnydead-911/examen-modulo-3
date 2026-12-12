@@ -1,17 +1,24 @@
 #include <iostream>
 
 int main() {
-    int k;
-    std::cout << "Ingrese un numero entero k: ";
-    std::cin >> k;
+    double nota;
+    double asistencia;
 
-    for (int i = 1; i <= 12; ++i) {
-        int producto = k * i;
-        std::cout << k << " x " << i << " = " << producto;
-        if (producto % 5 == 0) {
-            std::cout << " [Multiplo de 5]";
+    std::cout << "Ingrese la calificacion final (0 a 20): ";
+    std::cin >> nota;
+    std::cout << "Ingrese el porcentaje de asistencia (0 a 100): ";
+    std::cin >> asistencia;
+
+    if (asistencia >= 75) {
+        if (nota >= 10) {
+            std::cout << "Aprobado.\n";
+        } else if (nota >= 7) {
+            std::cout << "Va a examen de recuperacion.\n";
+        } else {
+            std::cout << "Reprobado.\n";
         }
-        std::cout << "\n";
+    } else {
+        std::cout << "Reprobado por inasistencia.\n";
     }
 
     return 0;

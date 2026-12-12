@@ -1,31 +1,23 @@
 #include <iostream>
 
 int main() {
-    long long n;
-    std::cout << "Ingrese un numero entero positivo: ";
-    std::cin >> n;
+    double a;
+    double b;
+    double c;
 
-    while (n <= 0) {
-        std::cout << "Error. Ingrese un numero entero positivo: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese las tres longitudes (a, b, c): ";
+    std::cin >> a >> b >> c;
 
-    if (n <= 1) {
-        std::cout << n << " no es primo ni compuesto.\n";
-    } else {
-        bool esPrimo = true;
-        for (long long i = 2; i * i <= n; ++i) {
-            if (n % i == 0) {
-                esPrimo = false;
-                break;
-            }
-        }
-
-        if (esPrimo) {
-            std::cout << n << " es primo.\n";
+    if (a > 0 && b > 0 && c > 0 && (a + b > c) && (a + c > b) && (b + c > a)) {
+        if (a == b && b == c) {
+            std::cout << "Triangulo valido: Equilatero.\n";
+        } else if (a == b || a == c || b == c) {
+            std::cout << "Triangulo valido: Isosceles.\n";
         } else {
-            std::cout << n << " es compuesto.\n";
+            std::cout << "Triangulo valido: Escaleno.\n";
         }
+    } else {
+        std::cout << "Las longitudes no forman un triangulo valido.\n";
     }
 
     return 0;

@@ -1,56 +1,32 @@
-#include <iomanip>
 #include <iostream>
 
 int main() {
-    double saldo = 1000.00;
-    int opcion = 0;
+    int sistolica;
+    int diastolica;
 
-    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Ingrese la presion sistolica: ";
+    std::cin >> sistolica;
+    std::cout << "Ingrese la presion diastolica: ";
+    std::cin >> diastolica;
 
-    while (opcion != 4) {
-        std::cout << "\n cajero automatico \n";
-        std::cout << "1. Consultar saldo\n";
-        std::cout << "2. Depositar\n";
-        std::cout << "3. Retirar\n";
-        std::cout << "4. Salir\n";
-        std::cout << "Seleccione una opcion: ";
-        std::cin >> opcion;
-
-        double monto;
-
-        switch (opcion) {
-            case 1:
-                std::cout << "Saldo actual: $" << saldo << "\n";
-                break;
-            case 2:
-                std::cout << "Ingrese el monto a depositar: ";
-                std::cin >> monto;
-                if (monto > 0) {
-                    saldo += monto;
-                    std::cout << "Deposito exitoso. Nuevo saldo: $" << saldo << "\n";
-                } else {
-                    std::cout << "Error: el monto debe ser mayor que 0.\n";
-                }
-                break;
-            case 3:
-                std::cout << "Ingrese el monto a retirar: ";
-                std::cin >> monto;
-                if (monto <= 0) {
-                    std::cout << "Error: el monto debe ser mayor que 0.\n";
-                } else if (monto > saldo) {
-                    std::cout << "Fondos insuficientes. Saldo disponible: $" << saldo << "\n";
-                } else {
-                    saldo -= monto;
-                    std::cout << "Retiro exitoso. Nuevo saldo: $" << saldo << "\n";
-                }
-                break;
-            case 4:
-                std::cout << "Gracias por usar el cajero.\n";
-                break;
-            default:
-                std::cout << "Opcion invalida.\n";
-                break;
+    if (sistolica >= 30 && sistolica <= 250 && diastolica >= 30 && diastolica <= 250) {
+        if (sistolica >= 140) {
+            std::cout << "Diagnostico: Hipertension Etapa 2.\n";
+        } else {
+            if (diastolica >= 90) {
+                std::cout << "Diagnostico: Hipertension Etapa 2.\n";
+            } else if (sistolica >= 130) {
+                std::cout << "Diagnostico: Hipertension Etapa 1.\n";
+            } else if (diastolica >= 80) {
+                std::cout << "Diagnostico: Hipertension Etapa 1.\n";
+            } else if (sistolica >= 120) {
+                std::cout << "Diagnostico: Elevada.\n";
+            } else {
+                std::cout << "Diagnostico: Normal.\n";
+            }
         }
+    } else {
+        std::cout << "Valores fuera de rango fisiologico (30 a 250).\n";
     }
 
     return 0;

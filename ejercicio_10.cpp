@@ -1,28 +1,33 @@
 #include <iostream>
 
 int main() {
-    long long n;
-    std::cout << "Ingrese un numero entero positivo (>= 0): ";
-    std::cin >> n;
+    double ingreso;
+    int antiguedad;
+    int mora;
 
-    while (n < 0) {
-        std::cout << "Error. Ingrese un numero >= 0: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese su ingreso mensual: ";
+    std::cin >> ingreso;
+    std::cout << "Ingrese su antiguedad laboral en anios: ";
+    std::cin >> antiguedad;
+    std::cout << "Tiene deudas en mora? (1 si, 0 no): ";
+    std::cin >> mora;
 
-    long long original = n;
-    long long invertido = 0;
-
-    while (n > 0) {
-        long long digito = n % 10;
-        invertido = invertido * 10 + digito;
-        n /= 10;
-    }
-
-    if (original == invertido) {
-        std::cout << original << " es capicua.\n";
+    if (mora == 1) {
+        std::cout << "Credito rechazado por deudas en mora.\n";
     } else {
-        std::cout << original << " no es capicua.\n";
+        if (ingreso >= 1000) {
+            if (antiguedad >= 2) {
+                std::cout << "Credito aprobado.\n";
+            } else {
+                std::cout << "Credito aprobado con aval.\n";
+            }
+        } else {
+            if (antiguedad >= 2) {
+                std::cout << "Credito aprobado con aval.\n";
+            } else {
+                std::cout << "Credito rechazado.\n";
+            }
+        }
     }
 
     return 0;

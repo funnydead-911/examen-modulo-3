@@ -1,47 +1,40 @@
+#include <iomanip>
 #include <iostream>
 
 int main() {
-    int numero;
-    int cantidad = 0;
-    long long suma = 0;
-    int maximo = 0;
-    int minimo = 0;
-    bool primero = true;
+    char turno;
+    double horas;
+    double salario = 0.0;
 
-    std::cout << "Ingrese numeros enteros positivos (-1 para terminar): ";
-    std::cin >> numero;
+    std::cout << "Ingrese el turno de trabajo (D diurno, N nocturno): ";
+    std::cin >> turno;
+    std::cout << "Ingrese el total de horas trabajadas en la semana: ";
+    std::cin >> horas;
 
-    while (numero != -1) {
-        if (numero < 0) {
-            std::cout << "Numero negativo ignorado.\n";
-        } else {
-            if (primero) {
-                maximo = numero;
-                minimo = numero;
-                primero = false;
+    if (horas >= 1 && horas <= 80) {
+        if (turno == 'D' || turno == 'd') {
+            double tarifa = 10.0;
+            if (horas <= 40) {
+                salario = horas * tarifa;
             } else {
-                if (numero > maximo) {
-                    maximo = numero;
-                }
-                if (numero < minimo) {
-                    minimo = numero;
-                }
+                salario = (40 * tarifa) + ((horas - 40) * tarifa * 1.5);
             }
-            suma += numero;
-            ++cantidad;
+            std::cout << std::fixed << std::setprecision(2);
+            std::cout << "Salario semanal: $" << salario << "\n";
+        } else if (turno == 'N' || turno == 'n') {
+            double tarifa = 15.0;
+            if (horas <= 40) {
+                salario = horas * tarifa;
+            } else {
+                salario = (40 * tarifa) + ((horas - 40) * tarifa * 1.5);
+            }
+            std::cout << std::fixed << std::setprecision(2);
+            std::cout << "Salario semanal: $" << salario << "\n";
+        } else {
+            std::cout << "Turno invalido.\n";
         }
-
-        std::cout << "Ingrese numeros enteros positivos (-1 para terminar): ";
-        std::cin >> numero;
-    }
-
-    if (cantidad > 0) {
-        double promedio = static_cast<double>(suma) / cantidad;
-        std::cout << "Valor maximo: " << maximo << "\n";
-        std::cout << "Valor minimo: " << minimo << "\n";
-        std::cout << "Promedio aritmetico: " << promedio << "\n";
     } else {
-        std::cout << "No se ingresaron datos validos.\n";
+        std::cout << "Horas invalidas. Deben estar entre 1 y 80.\n";
     }
 
     return 0;

@@ -1,27 +1,37 @@
 #include <iostream>
 
 int main() {
-    int n;
-    std::cout << "Ingrese un numero entero n (0 a 20): ";
-    std::cin >> n;
+    double x;
+    double y;
 
-    while (n < 0 || n > 20) {
-        std::cout << "Error. Ingrese un numero entre 0 y 20: ";
-        std::cin >> n;
-    }
+    std::cout << "Ingrese la coordenada x: ";
+    std::cin >> x;
+    std::cout << "Ingrese la coordenada y: ";
+    std::cin >> y;
 
-    unsigned long long factorial = 1;
-
-    if (n == 0) {
-        std::cout << "Paso 0: 0! = 1\n";
+    if (x == 0) {
+        if (y == 0) {
+            std::cout << "El punto esta en el origen.\n";
+        } else {
+            std::cout << "El punto esta sobre el eje Y.\n";
+        }
+    } else if (x > 0) {
+        if (y == 0) {
+            std::cout << "El punto esta sobre el eje X.\n";
+        } else if (y > 0) {
+            std::cout << "El punto esta en el Cuadrante I.\n";
+        } else {
+            std::cout << "El punto esta en el Cuadrante IV.\n";
+        }
     } else {
-        for (int i = 1; i <= n; ++i) {
-            factorial *= static_cast<unsigned long long>(i);
-            std::cout << "Paso " << i << ": producto acumulado = " << factorial << "\n";
+        if (y == 0) {
+            std::cout << "El punto esta sobre el eje X.\n";
+        } else if (y > 0) {
+            std::cout << "El punto esta en el Cuadrante II.\n";
+        } else {
+            std::cout << "El punto esta en el Cuadrante III.\n";
         }
     }
-
-    std::cout << n << "! = " << factorial << "\n";
 
     return 0;
 }

@@ -1,41 +1,26 @@
 #include <iostream>
 
 int main() {
-    int inicio;
-    int fin;
+    int a;
+    int b;
+    int c;
 
-    std::cout << "Ingrese el inicio del intervalo: ";
-    std::cin >> inicio;
-    std::cout << "Ingrese el fin del intervalo: ";
-    std::cin >> fin;
+    std::cout << "Ingrese tres numeros enteros distintos (a, b, c): ";
+    std::cin >> a >> b >> c;
 
-    while (inicio > fin) {
-        std::cout << "Error: inicio debe ser menor o igual que fin.\n";
-        std::cout << "Ingrese el inicio del intervalo: ";
-        std::cin >> inicio;
-        std::cout << "Ingrese el fin del intervalo: ";
-        std::cin >> fin;
-    }
-
-    int mult3 = 0;
-    int mult7 = 0;
-    int multAmbos = 0;
-
-    for (int i = inicio; i <= fin; ++i) {
-        if (i % 3 == 0 && i % 7 == 0) {
-            ++multAmbos;
+    if (a > b) {
+        if (a > c) {
+            std::cout << "El mayor es: " << a << "\n";
+        } else {
+            std::cout << "El mayor es: " << c << "\n";
         }
-        if (i % 3 == 0) {
-            ++mult3;
-        }
-        if (i % 7 == 0) {
-            ++mult7;
+    } else {
+        if (b > c) {
+            std::cout << "El mayor es: " << b << "\n";
+        } else {
+            std::cout << "El mayor es: " << c << "\n";
         }
     }
-
-    std::cout << "Multiplos de 3: " << mult3 << "\n";
-    std::cout << "Multiplos de 7: " << mult7 << "\n";
-    std::cout << "Multiplos de ambos (3 y 7): " << multAmbos << "\n";
 
     return 0;
 }
